@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "beta",
-  "serial": 3,
-  "issued": "2026-12-12T15:42:46Z",
-  "expires": "2027-01-11T15:42:46Z",
+  "serial": 4,
+  "issued": "2026-12-12T15:52:58Z",
+  "expires": "2027-01-11T15:52:58Z",
   "clients": [
     {
       "id": "woodhouse-rako",
