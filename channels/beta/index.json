@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "beta",
-  "serial": 1,
-  "issued": "2026-12-12T14:51:40Z",
-  "expires": "2027-01-11T14:51:40Z",
+  "serial": 2,
+  "issued": "2026-12-12T14:56:35Z",
+  "expires": "2027-01-11T14:56:35Z",
   "clients": [
     {
       "id": "woodhouse-rako",
@@ -59,6 +59,61 @@
               "usb": [],
               "mdns": [],
               "ssdp": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "woodhouse-sonos",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "image": "ghcr.io/woodhouseio/woodhouse-sonos@sha256:e5a745079cc7dfb36e71a1f14efe4ffcaf4b856d06b880382bfa94b536df6da6",
+          "published": "2026-12-12T14:56:35Z",
+          "manifest": {
+            "id": "woodhouse-sonos",
+            "name": "Sonos",
+            "kind": "bridge",
+            "description": "Bridge Sonos players into Woodhouse: transport, volume, grouping and room names.",
+            "core_api": "\u003e=2.0 \u003c3",
+            "permissions": {
+              "network": "host",
+              "devices": []
+            },
+            "config_schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "seed": {
+                  "title": "Player addresses",
+                  "description": "Optional. Addresses of Sonos players to start from, for networks where automatic discovery does not work (for example multicast blocked between VLANs). One reachable player is enough to find the whole household. When set, automatic discovery is skipped.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "title": "Player address",
+                    "description": "IP address or host name of a Sonos player",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true,
+                  "default": []
+                },
+                "debug": {
+                  "title": "Debug logging",
+                  "description": "Log extra detail, for troubleshooting.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "companions": [],
+            "discover": {
+              "usb": [],
+              "mdns": [],
+              "ssdp": [
+                "urn:schemas-upnp-org:device:ZonePlayer:1"
+              ]
             }
           }
         }
