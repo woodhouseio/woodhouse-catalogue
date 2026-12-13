@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "beta",
-  "serial": 5,
-  "issued": "2026-12-13T00:51:26Z",
-  "expires": "2027-01-12T00:51:26Z",
+  "serial": 7,
+  "issued": "2026-12-13T07:55:08Z",
+  "expires": "2027-01-12T07:55:08Z",
   "clients": [
     {
       "id": "woodhouse-rako",
@@ -83,6 +83,82 @@
               }
             ]
           }
+        },
+        {
+          "version": "0.1.1",
+          "image": "ghcr.io/woodhouseio/woodhouse-rako@sha256:c545836638d92d4d04006f439e43f531f0c75f54458010a9605c1d907d3b51c3",
+          "published": "2026-12-13T07:55:08Z",
+          "manifest": {
+            "id": "woodhouse-rako",
+            "name": "Rako",
+            "kind": "bridge",
+            "description": "Bridge Rako lighting (RA, RTC, WA and WTC bridges) into Woodhouse: one device per room, with scene control and a light per channel.",
+            "core_api": "\u003e=2.0 \u003c3",
+            "permissions": {
+              "network": "host",
+              "devices": []
+            },
+            "config_schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "host": {
+                  "title": "Rako bridge addresses",
+                  "description": "Optional. IPv4 addresses of Rako bridges, used in addition to broadcast discovery. Useful when a bridge is on another subnet or does not answer broadcasts.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "title": "Bridge IPv4 address",
+                    "format": "ipv4",
+                    "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$"
+                  },
+                  "uniqueItems": true,
+                  "default": []
+                },
+                "read_only": {
+                  "title": "Read-only",
+                  "description": "Publish state but refuse every control command. Useful while testing alongside an existing system.",
+                  "type": "boolean",
+                  "default": false
+                },
+                "debug": {
+                  "title": "Debug logging",
+                  "description": "Log extra detail, including every status frame, for troubleshooting.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "companions": [],
+            "discover": {
+              "usb": [],
+              "mdns": [],
+              "ssdp": []
+            }
+          },
+          "layers": {
+            "linux/amd64": [
+              {
+                "digest": "sha256:65019795e141b105c4f7802229fc91fa74971d8ef3ba23121dac998563318fa4",
+                "size": 5528303
+              },
+              {
+                "digest": "sha256:5e8a18a204ce03af9d10939e0b314c194aac934ba55335f059e4c07bece5586e",
+                "size": 98
+              }
+            ],
+            "linux/arm64": [
+              {
+                "digest": "sha256:3ba63e9e32cad54dedd601729418784aa768b63281f7a62959af92550a1303a4",
+                "size": 5034138
+              },
+              {
+                "digest": "sha256:5e8a18a204ce03af9d10939e0b314c194aac934ba55335f059e4c07bece5586e",
+                "size": 98
+              }
+            ]
+          }
         }
       ]
     },
@@ -156,6 +232,78 @@
               },
               {
                 "digest": "sha256:51fafa218171be68cb1e5dff17144b56a5ae8c1bd4c810e7e95c1a5a3e8a479a",
+                "size": 97
+              }
+            ]
+          }
+        },
+        {
+          "version": "0.1.1",
+          "image": "ghcr.io/woodhouseio/woodhouse-sonos@sha256:603b614499d2e3d016e3cc1af95608b2420ddf374d9ffe55730adadfe9a867ab",
+          "published": "2026-12-13T07:55:07Z",
+          "manifest": {
+            "id": "woodhouse-sonos",
+            "name": "Sonos",
+            "kind": "bridge",
+            "description": "Bridge Sonos players into Woodhouse: transport, volume, grouping and room names.",
+            "core_api": "\u003e=2.0 \u003c3",
+            "permissions": {
+              "network": "host",
+              "devices": []
+            },
+            "config_schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "seed": {
+                  "title": "Player addresses",
+                  "description": "Optional. Addresses of Sonos players to start from, for networks where automatic discovery does not work (for example multicast blocked between VLANs). One reachable player is enough to find the whole household. When set, automatic discovery is skipped.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "title": "Player address",
+                    "description": "IP address or host name of a Sonos player",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true,
+                  "default": []
+                },
+                "debug": {
+                  "title": "Debug logging",
+                  "description": "Log extra detail, for troubleshooting.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "companions": [],
+            "discover": {
+              "usb": [],
+              "mdns": [],
+              "ssdp": [
+                "urn:schemas-upnp-org:device:ZonePlayer:1"
+              ]
+            }
+          },
+          "layers": {
+            "linux/amd64": [
+              {
+                "digest": "sha256:33fe992d726a48720f5f6968c285154b021655cf71f5f23b90126da41fa163b0",
+                "size": 5807749
+              },
+              {
+                "digest": "sha256:8b5fd6d2b9dfa487effd2138de55f67a1a55f6f6e4e10abeb9e2b10d746dfba9",
+                "size": 97
+              }
+            ],
+            "linux/arm64": [
+              {
+                "digest": "sha256:392184e5b31011d7b054eec22d79543673b2ea8dcc10ad3128316f60709df427",
+                "size": 5292206
+              },
+              {
+                "digest": "sha256:8b5fd6d2b9dfa487effd2138de55f67a1a55f6f6e4e10abeb9e2b10d746dfba9",
                 "size": 97
               }
             ]
