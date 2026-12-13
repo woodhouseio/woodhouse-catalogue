@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "beta",
-  "serial": 4,
-  "issued": "2026-12-12T15:52:58Z",
-  "expires": "2027-01-11T15:52:58Z",
+  "serial": 5,
+  "issued": "2026-12-13T00:51:26Z",
+  "expires": "2027-01-12T00:51:26Z",
   "clients": [
     {
       "id": "woodhouse-rako",
@@ -60,6 +60,28 @@
               "mdns": [],
               "ssdp": []
             }
+          },
+          "layers": {
+            "linux/amd64": [
+              {
+                "digest": "sha256:053fd82c9a5c6a5a88a6eddbb426b8e44c5ac4bdb7be87b9e5cb7dbfba5574c5",
+                "size": 5482367
+              },
+              {
+                "digest": "sha256:e8aa8d1aea22938fd7c377c11f0241d85cda7b11c46906b5820037015ee71a9f",
+                "size": 98
+              }
+            ],
+            "linux/arm64": [
+              {
+                "digest": "sha256:2a77ba5f3e259008a177d13b80457dbbe2d996f5a8c5d46b065bcd449f3cf896",
+                "size": 4994009
+              },
+              {
+                "digest": "sha256:e8aa8d1aea22938fd7c377c11f0241d85cda7b11c46906b5820037015ee71a9f",
+                "size": 98
+              }
+            ]
           }
         }
       ]
@@ -115,6 +137,28 @@
                 "urn:schemas-upnp-org:device:ZonePlayer:1"
               ]
             }
+          },
+          "layers": {
+            "linux/amd64": [
+              {
+                "digest": "sha256:6f90acee39e40d15369a46c0382edb9c5decc895942fce2b93ba1485271a9368",
+                "size": 5766094
+              },
+              {
+                "digest": "sha256:51fafa218171be68cb1e5dff17144b56a5ae8c1bd4c810e7e95c1a5a3e8a479a",
+                "size": 97
+              }
+            ],
+            "linux/arm64": [
+              {
+                "digest": "sha256:664df6266aafa5b6c1437556287899667ae956c40cc1b7b26886e447cdd3227b",
+                "size": 5250877
+              },
+              {
+                "digest": "sha256:51fafa218171be68cb1e5dff17144b56a5ae8c1bd4c810e7e95c1a5a3e8a479a",
+                "size": 97
+              }
+            ]
           }
         }
       ]
