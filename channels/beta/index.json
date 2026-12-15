@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "beta",
-  "serial": 9,
-  "issued": "2026-12-14T16:58:48Z",
-  "expires": "2027-01-13T16:58:48Z",
+  "serial": 10,
+  "issued": "2026-12-15T00:45:14Z",
+  "expires": "2027-01-14T00:45:14Z",
   "clients": [
     {
       "id": "woodhouse-rako",
@@ -387,6 +387,90 @@
               },
               {
                 "digest": "sha256:8b5fd6d2b9dfa487effd2138de55f67a1a55f6f6e4e10abeb9e2b10d746dfba9",
+                "size": 97
+              }
+            ]
+          }
+        },
+        {
+          "version": "0.1.2",
+          "image": "ghcr.io/woodhouseio/woodhouse-sonos@sha256:505f1375513b039c92fb867757bcb90c6d6e4c13225ddb88ec4dfa793bee4214",
+          "published": "2026-12-15T00:45:14Z",
+          "manifest": {
+            "id": "woodhouse-sonos",
+            "name": "Sonos",
+            "kind": "bridge",
+            "description": "Bridge Sonos players into Woodhouse: transport, volume, grouping and room names.",
+            "core_api": "\u003e=2.0 \u003c3",
+            "permissions": {
+              "network": "host",
+              "devices": [],
+              "ports": [
+                {
+                  "protocol": "tcp",
+                  "port": 3500,
+                  "description": "Event callbacks from Sonos players"
+                },
+                {
+                  "protocol": "udp",
+                  "port": 1901,
+                  "description": "Discovery replies from Sonos players"
+                }
+              ]
+            },
+            "config_schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "seed": {
+                  "title": "Player addresses",
+                  "description": "Optional. Addresses of Sonos players to start from, for networks where automatic discovery does not work (for example multicast blocked between VLANs). One reachable player is enough to find the whole household. When set, automatic discovery is skipped.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "title": "Player address",
+                    "description": "IP address or host name of a Sonos player",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true,
+                  "default": []
+                },
+                "debug": {
+                  "title": "Debug logging",
+                  "description": "Log extra detail, for troubleshooting.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "companions": [],
+            "discover": {
+              "usb": [],
+              "mdns": [],
+              "ssdp": [
+                "urn:schemas-upnp-org:device:ZonePlayer:1"
+              ]
+            }
+          },
+          "layers": {
+            "linux/amd64": [
+              {
+                "digest": "sha256:7d9c9d79d3bfbeb9620199c2f61dd9a0fe3692a99a4df5f5830124c48c4faad1",
+                "size": 5809718
+              },
+              {
+                "digest": "sha256:4f5d5a54e2d16ecec8c4ebb70acdff9339ba93d04f610b4ac364f467b895e3c5",
+                "size": 97
+              }
+            ],
+            "linux/arm64": [
+              {
+                "digest": "sha256:5f9a41c042034e5cc6e1531d4e91f6918126c9a9c703641fd41d7548d4e0fb9f",
+                "size": 5293987
+              },
+              {
+                "digest": "sha256:4f5d5a54e2d16ecec8c4ebb70acdff9339ba93d04f610b4ac364f467b895e3c5",
                 "size": 97
               }
             ]
