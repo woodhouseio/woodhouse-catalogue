@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "beta",
-  "serial": 12,
-  "issued": "2026-12-20T08:58:13Z",
-  "expires": "2027-01-19T08:58:13Z",
+  "serial": 13,
+  "issued": "2026-12-20T22:45:28Z",
+  "expires": "2027-01-19T22:45:28Z",
   "clients": [
     {
       "id": "woodhouse-rako",
@@ -300,6 +300,63 @@
               },
               {
                 "digest": "sha256:38c57e9d84c7a358b327dc7702605ed71d1d4c42e8f7e62d1bd7c0941b7f4e9c",
+                "size": 98
+              }
+            ]
+          }
+        },
+        {
+          "version": "0.1.1",
+          "image": "ghcr.io/woodhouseio/woodhouse-shelly@sha256:b95d64a930ffcd1c12319cb74cc8121f5cae5b887e7ce21917031351f2061ebf",
+          "published": "2026-12-20T22:45:28Z",
+          "manifest": {
+            "id": "woodhouse-shelly",
+            "name": "Shelly",
+            "kind": "bridge",
+            "description": "Bridge Shelly devices into Woodhouse: finds Gen 1 and Gen 2 devices on the local network by mDNS. Supports the Shelly Dimmer 2, Plus 1PM, Plus 2PM and Plus Plug UK.",
+            "core_api": "\u003e=2.0 \u003c3",
+            "permissions": {
+              "network": "host",
+              "devices": []
+            },
+            "config_schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "debug": {
+                  "title": "Debug logging",
+                  "description": "Log extra detail for troubleshooting.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "companions": [],
+            "discover": {
+              "usb": [],
+              "mdns": [],
+              "ssdp": []
+            }
+          },
+          "layers": {
+            "linux/amd64": [
+              {
+                "digest": "sha256:da8a258cb03f642e76b244093d577089f3127d5847dee076ad091b9bbe11bc7e",
+                "size": 5946857
+              },
+              {
+                "digest": "sha256:c4be01cdd3a0564c4114f1b0435a08a651dd870222e4b490287b8e3a356e13ad",
+                "size": 98
+              }
+            ],
+            "linux/arm64": [
+              {
+                "digest": "sha256:26a0cd70afdbd5dcb82b878c911810123a6153ccea0d8b00a8aa9105b4d960e3",
+                "size": 5413586
+              },
+              {
+                "digest": "sha256:c4be01cdd3a0564c4114f1b0435a08a651dd870222e4b490287b8e3a356e13ad",
                 "size": 98
               }
             ]
